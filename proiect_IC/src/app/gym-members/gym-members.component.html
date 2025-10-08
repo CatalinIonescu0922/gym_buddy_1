@@ -1,0 +1,29 @@
+<app-nav-bar></app-nav-bar>
+
+<div class="gym-members-wrapper">
+  <div class="gym-members-header">
+    <h2>Members of {{ gymName }}</h2>
+    <button (click)="goBack()">← Back to gyms</button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">Loading...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+  <div *ngIf="!isLoading && members.length === 0" class="no-members">No members found.</div>
+
+  <div class="members-grid" *ngIf="members.length > 0">
+    <div class="member-card" *ngFor="let m of members">
+      <img *ngIf="m.profile_photo.length > 0" 
+      [src]="'http://localhost:3000/' + m.profile_photo" alt="Profile photo" />
+      <p>{{ m.first_name }} {{ m.last_name }}</p>
+      <button class="send-req"
+        [disabled]="hasSentRequest(m.id)"
+        (click)="sendRequest(curentUserId, m.id)">
+        <i *ngIf="!hasSentRequest(m.id)" class="fa-solid fa-plus"></i>
+        <span *ngIf="!hasSentRequest(m.id)">Send Buddy Request</span>
+        <span *ngIf="hasSentRequest(m.id)">✅ Request Sent</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>
